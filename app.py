@@ -4,10 +4,10 @@ import pymysql
 app = Flask(__name__)
  
 DB_CONFIG = {
-    'host':   'RDS-ENDPOINT',   # Replace after Step 8
-    'user':   'admin',
-    'password': 'YourPassword123!',
-    'db':     'feedbackdb',
+    'host': os.getenv('DB_HOST'),
+    'user': os.getenv('DB_USER'),
+    'password': os.getenv('DB_PASSWORD'),
+    'db': os.getenv('DB_NAME'),
     'cursorclass': pymysql.cursors.DictCursor
 }
  
