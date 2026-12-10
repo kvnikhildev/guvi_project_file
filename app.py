@@ -2,7 +2,8 @@ from flask import Flask, request, jsonify
 import pymysql
  
 app = Flask(__name__)
- 
+
+import os 
 DB_CONFIG = {
     'host': os.getenv('DB_HOST'),
     'user': os.getenv('DB_USER'),
