@@ -1,0 +1,35 @@
+#!/bin/bash
+
+set -e
+
+# Update Ubuntu
+apt update -y
+
+# Install Nginx and Git
+apt install -y nginx git
+
+# Clone GitHub repository into a fixed location
+git clone https://github.com/kvnikhildev/guvi_project_file.git /home/ubuntu/guvi_project_file
+
+# Copy HTML file to Nginx directory
+mkdir -p /var/www/html
+cp /home/ubuntu/guvi_project_file/index.html /var/www/html/
+
+# Backup existing Nginx configuration
+cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf.backup
+
+# Replace default Nginx configuration
+cp /home/ubuntu/guvi_project_file/nginx.conf /etc/nginx/nginx.conf
+
+# Set permissions
+chown -R www-data:www-data /var/www/html
+chmod -R 755 /var/www/html
+
+# Test Nginx configuration
+nginx -t
+
+# Enable and restart Nginx
+systemctl enable nginx
+systemctl restart nginx
+
+echo "Nginx deployment completed successfully!"
