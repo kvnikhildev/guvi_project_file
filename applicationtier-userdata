@@ -1,14 +1,25 @@
 #!/bin/bash
 set -e
+
+# Set your database environment variables here
+export DB_HOST="your_db_host"
+export DB_USER="your_db_user"
+export DB_PASSWORD="your_db_password"
+
 apt update -y 
 apt install python3-pip -y
 apt install git -y 
-apt update -y
+# apt update -y  # This is redundant as it's already done above
 apt install python3-venv python3-full -y 
+
 git clone https://github.com/kvnikhildev/guvi_project_file.git /home/ubuntu/guvi_project_file
 cd /home/ubuntu/guvi_project_file
+
 python3 -m venv venv
 source venv/bin/activate
+
 pip install Flask PyMySQL gunicorn 
 apt install default-mysql-client -y
+
+# Now run your application
 python3 app.py &
