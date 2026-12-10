@@ -1,0 +1,14 @@
+#!/bin/bash
+set -e
+apt update -y 
+apt install python3-pip -y
+apt install git -y 
+apt update -y
+apt install python3-venv python3-full -y 
+git clone https://github.com/kvnikhildev/guvi_project_file.git /home/ubuntu/guvi_project_file
+cd /home/ubuntu/guvi_project_file
+python3 -m venv venv
+source venv/bin/activate
+pip install Flask PyMySQL gunicorn 
+apt install default-mysql-client -y
+python3 app.py &
